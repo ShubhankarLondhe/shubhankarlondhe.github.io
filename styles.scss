@@ -1,9 +1,11 @@
 /*-- scss:defaults --*/
 
-// Colours ($sage-bg, $ink, $accent, $muted) come from theme-light.scss / theme-dark.scss
+// Colours ($sage-bg, $ink, $accent, $muted, $link-hover-color) come from
+// theme-light.scss / theme-dark.scss, so every rule below works in both modes.
 $body-bg: $sage-bg;
 $body-color: $ink;
 $link-color: $accent;
+$link-decoration: none;
 $navbar-bg: $sage-bg;
 $navbar-fg: $accent;
 $footer-bg: $sage-bg;
@@ -15,23 +17,87 @@ $font-size-root: 19px;
 
 /*-- scss:rules --*/
 
-@import url("https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap");
+
+// Derived tones
+$bg: $sage-bg;
+$surface: mix($ink, $sage-bg, 4%);
+$line: mix($ink, $sage-bg, 14%);
+$accent-dark: $link-hover-color;
+// Dates, tags and pills use the body font with even-width digits
+$mono: $font-family-sans-serif;
 
 h1, h2, h3, .navbar-title {
   font-family: $headings-font-family;
 }
 
-h2 {
-  border-bottom: none;
-  margin-top: 2rem;
+.tl-date, .pub-year > h3, .venue-pill, .tag {
+  font-variant-numeric: tabular-nums;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.65;
+}
+
+// The sticky navbar never covers a heading reached via an anchor
+section[id],
+[id] {
+  scroll-margin-top: 80px;
+}
+
+// Content column: 880px, centred
+#quarto-content main.content {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------ Navbar ------------------------------ */
+
+// Keep the navbar visible while scrolling (Quarto hides it on scroll down)
+#quarto-header.headroom--unpinned {
+  transform: none !important;
+}
+
+.navbar {
+  border-bottom: 1px solid $line;
+  backdrop-filter: saturate(180%) blur(8px);
+  box-shadow: none;
 }
 
 .navbar-title {
   font-weight: 600;
+  color: $accent;
 }
 
-// Underline grows from the centre on hover
-.navbar .menu-text {
+.navbar .nav-link {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: $muted;
+
+  &:hover,
+  &:focus {
+    color: $accent;
+  }
+}
+
+// Quarto marks hash links on the home page as "active"; keep them neutral.
+// The tab of the section in view gets .is-current from index.qmd's script.
+.navbar .nav-link.active {
+  color: $muted;
+}
+
+.navbar .nav-link .menu-text {
   position: relative;
 
   &::after {
@@ -48,171 +114,622 @@ h2 {
 }
 
 .navbar .nav-link:hover .menu-text::after,
-.navbar .nav-link.active .menu-text::after {
+.navbar .nav-link.is-current .menu-text::after {
   transform: scaleX(1);
 }
 
-// Publications and projects as quiet entries
-.entry {
-  margin-bottom: 1.6rem;
+.navbar .nav-link.is-current {
+  color: $accent;
+}
 
-  .entry-title {
-    font-weight: 600;
+// Social icons
+.navbar .nav-link .bi {
+  font-size: 1.05rem;
+}
+
+@media (min-width: 768px) {
+  .navbar .nav-item:has(.bi-github) {
+    margin-left: 0.75rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid $line;
   }
 
-  .entry-meta {
-    color: $muted;
-    font-size: 0.9em;
+  .navbar .nav-item:has(.bi) .nav-link {
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
   }
 }
 
-.me {
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: rgba($accent, 0.4);
-  text-underline-offset: 3px;
+// Light/dark switch, a little apart from the CV button. Icon: Tabler
+// "sun-moon" (MIT, tabler.io/icons), drawn as a mask so it takes the nav colour.
+.quarto-navbar-tools {
+  margin-left: 0.6rem;
 }
 
-.pill {
-  display: inline-block;
-  margin: 0.3rem 0.4rem 0 0;
-  padding: 0.1rem 0.7rem;
+.navbar .quarto-navbar-tools .quarto-color-scheme-toggle {
+  color: $muted;
+
+  &:hover {
+    color: $accent;
+  }
+
+  .bi::before {
+    width: 1.05rem !important;
+    height: 1.05rem !important;
+    vertical-align: -0.15em;
+    background-image: none !important;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.173 14.83a4 4 0 1 1 5.657 -5.657'/%3E%3Cpath d='M11.294 12.707l.174 .247a7.5 7.5 0 0 0 8.845 2.492a9 9 0 0 1 -14.671 2.914'/%3E%3Cpath d='M3 12h1'/%3E%3Cpath d='M12 3v1'/%3E%3Cpath d='M5.6 5.6l.7 .7'/%3E%3Cpath d='M3 21l18 -18'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.173 14.83a4 4 0 1 1 5.657 -5.657'/%3E%3Cpath d='M11.294 12.707l.174 .247a7.5 7.5 0 0 0 8.845 2.492a9 9 0 0 1 -14.671 2.914'/%3E%3Cpath d='M3 12h1'/%3E%3Cpath d='M12 3v1'/%3E%3Cpath d='M5.6 5.6l.7 .7'/%3E%3Cpath d='M3 21l18 -18'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+}
+
+// The CV item is styled as a button
+.navbar .nav-item:last-child .nav-link .menu-text::after {
+  display: none;
+}
+
+.navbar .nav-item:last-child .nav-link {
+  margin-left: 0.5rem;
+  padding: 0.3rem 0.9rem;
   border: 1px solid $accent;
   border-radius: 999px;
-  font-size: 0.8em;
-  text-decoration: none;
+  color: $accent;
+  font-family: $mono;
+  font-size: 0.8rem;
 
   &:hover {
     background: $accent;
     color: $sage-bg;
+    text-decoration: none;
   }
 }
 
-// CV rows: date on the left, details on the right
-.cv-row {
-  display: grid;
-  grid-template-columns: 9rem 1fr;
-  gap: 1rem;
-  margin-bottom: 1rem;
+/* ------------------------------ Headings ----------------------------- */
 
-  .cv-date {
-    color: $muted;
-  }
-
-  @media (max-width: 576px) {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
+// The first section follows the scroll cue closely
+#quarto-document-content section#projects > h2:first-child {
+  margin-top: 2rem !important;
 }
 
-// About page link buttons
-div.quarto-about-trestles .about-link,
-div.quarto-about-jolla .about-link {
-  border-radius: 999px;
-}
-
-// Keep the full name visible next to the menu button on phones
-@media (max-width: 576px) {
-  .navbar-title {
-    font-size: 1.05rem;
-  }
-
-  .navbar-brand-container {
-    max-width: calc(100% - 4rem);
-  }
-}
-
-// Smaller photo on phones so the bio is visible without scrolling
-@media (max-width: 576px) {
-  div.quarto-about-trestles .about-entity .about-image {
-    width: 9em !important;
-    height: 9em !important;
-  }
-
-  div.quarto-about-trestles .about-entity {
-    margin-bottom: 0.5rem;
-  }
-}
-
-// Contact page
-.contact-block {
+h2,
+#quarto-document-content section.level2 > h2:first-child {
+  margin-top: 4.5rem;
   margin-bottom: 1.5rem;
+  padding-bottom: 0;
+  border-bottom: none;
+  font-size: 1.55rem;
+}
 
-  .contact-label {
-    color: $muted;
-    font-size: 0.85em;
+.section-note {
+  display: block;
+  margin-top: -0.75rem;
+  margin-bottom: 1.25rem;
+  color: $muted;
+  font-size: 0.9rem;
+}
+
+/* -------------------------------- Hero -------------------------------- */
+
+// The hero fills the first screen except a strip at the bottom, where the
+// Projects heading and the top of the first card peek in under the cue
+.hero-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 64px - 8.5rem);
+  min-height: calc(100svh - 64px - 8.5rem);
+  padding: 2rem 0 0;
+}
+
+// No title block above the hero
+#title-block-header {
+  display: none;
+}
+
+main.content:has(.hero-wrap) {
+  margin-top: 0;
+}
+
+.hero-wrap > p:empty {
+  display: none;
+}
+
+.hero {
+  margin: auto 0;
+  will-change: opacity, transform;
+}
+
+.scroll-cue {
+  align-self: center;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  color: $muted;
+  text-decoration: none;
+
+  .scroll-cue-text {
+    font-family: $mono;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+  }
+
+  .bi {
+    font-size: 1.4rem;
+    animation: cue-bob 1.8s ease-in-out infinite;
+  }
+
+  &:hover {
+    color: $accent;
+    text-decoration: none;
   }
 }
 
-// Never truncate the name in the navbar on wide screens
-@media (min-width: 1200px) {
-  .navbar-brand-container {
-    max-width: none;
-    flex-shrink: 0;
+@keyframes cue-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue .bi {
+    animation: none;
+  }
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 152px 1fr;
+  gap: 2.25rem;
+  align-items: start;
+
+  .hero-photo img {
+    width: 152px;
+    height: 152px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 1px solid $line;
   }
 
-  .navbar-title {
+  .hero-photo p {
+    margin: 0;
+  }
+
+  h1.hero-name {
+    margin: 0 0 0.35rem;
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .hero-role {
+    display: block;
+    font-size: 1.08rem;
+    font-weight: 500;
+    color: $ink;
+  }
+
+  .hero-affil {
+    display: block;
+    margin-top: 0.15rem;
+    font-family: $mono;
+    font-size: 0.82rem;
+    color: $muted;
+  }
+
+  .hero-text > p {
+    margin-bottom: 0;
+  }
+
+  .hero-text > p + p {
+    margin-top: 0.9rem;
+  }
+
+  .hero-availability {
+    display: inline-block;
+    padding-left: 0.75rem;
+    border-left: 2px solid $accent;
+    font-size: 0.92rem;
+    color: $muted;
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+
+    .hero-photo img {
+      width: 128px;
+      height: 128px;
+    }
+
+    h1.hero-name {
+      font-size: 1.8rem;
+    }
+  }
+}
+
+// Pill links (hero and project cards)
+.link-row p,
+.card-links p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.link-row {
+  margin-top: 1.25rem;
+}
+
+.link-row a,
+.card-links a,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.8rem;
+  border: 1px solid $accent;
+  border-radius: 999px;
+  background: transparent;
+  color: $accent;
+  font-family: $mono;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 120ms ease, color 120ms ease;
+
+  &:hover {
+    background: $accent;
+    color: $sage-bg;
+    text-decoration: none;
+  }
+
+  .bi {
+    font-size: 0.9em;
+  }
+}
+
+/* --------------------------- Project cards --------------------------- */
+
+// One column; a thumbnail (.project-thumb) adds a 35% image column
+.project-card {
+  display: block;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid $line;
+  border-radius: 14px;
+  background: $bg;
+  transition: border-color 120ms ease;
+
+  &:hover {
+    border-color: rgba($accent, 0.45);
+  }
+
+  &:has(.project-thumb) {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 1.5rem;
+
+    @media (max-width: 767.98px) {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+}
+
+.project-thumb {
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid $line;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.project-body {
+  min-width: 0;
+
+  > p {
+    margin-bottom: 0.6rem;
+  }
+
+  .project-name {
+    font-family: $headings-font-family;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-right: 0.4rem;
+  }
+
+  .project-title {
+    display: block;
+    font-weight: 500;
+    color: $muted;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+}
+
+.venue-pill {
+  display: inline-block;
+  vertical-align: 0.15em;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  background: rgba($accent, 0.08);
+  color: $accent;
+  font-family: $mono;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.tags {
+  margin: 0.2rem 0 0.8rem;
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+  }
+
+  .tag {
+    padding: 0.08rem 0.5rem;
+    border-radius: 6px;
+    background: $surface;
+    border: 1px solid $line;
+    color: $muted;
+    font-family: $mono;
+    font-size: 0.7rem;
+  }
+}
+
+/* ------------------------------ Timeline ------------------------------ */
+
+.timeline {
+  position: relative;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 10.5rem 1fr;
+  gap: 1.5rem;
+
+  > p {
+    margin: 0;
+  }
+
+  .tl-date {
+    padding-top: 0.15rem;
+    font-family: $mono;
+    font-size: 0.78rem;
+    color: $muted;
+    white-space: nowrap;
+  }
+
+  .tl-body {
+    position: relative;
+    padding-left: 1.25rem;
+    padding-bottom: 1.5rem;
+    border-left: 1px solid $line;
+
+    // Dot on the line
+    &::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 0.5rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: $bg;
+      border: 2px solid $accent;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .tl-org {
+    color: $muted;
+    font-size: 0.92rem;
+  }
+
+  &:last-child .tl-body {
+    border-left-color: transparent;
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+
+    .tl-body {
+      padding-left: 1rem;
+      padding-bottom: 1.25rem;
+    }
+  }
+}
+
+/* -------------------------- Stack & mentoring ------------------------- */
+
+.info-rows {
+  margin-top: 1.5rem;
+  border-top: 1px solid $line;
+}
+
+.info-row {
+  display: grid;
+  grid-template-columns: 10.5rem 1fr;
+  gap: 1.5rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid $line;
+  font-size: 0.93rem;
+
+  > p {
+    margin: 0;
+  }
+
+  .info-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  // One line per group: muted label, then the items
+  .info-text p {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 1rem;
+    margin: 0 0 0.35rem;
+  }
+
+  .info-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .sub-label {
+    color: $muted;
+    font-size: 0.88em;
+    padding-top: 0.1em;
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+
+    .info-text p {
+      grid-template-columns: 1fr;
+      gap: 0;
+      margin-bottom: 0.6rem;
+    }
+  }
+}
+
+/* ---------------------------- Publications ---------------------------- */
+
+.pub-year {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  column-gap: 1.5rem;
+  margin-top: 0.5rem;
+
+  > h3 {
+    margin: 0.1rem 0 0;
+    font-family: $mono;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: $muted;
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: 1fr;
+
+    > h3 {
+      margin-bottom: 0.6rem;
+    }
+  }
+}
+
+.entry {
+  margin-bottom: 1.4rem;
+  font-size: 0.93rem;
+  line-height: 1.55;
+
+  p {
+    margin: 0;
+  }
+
+  .entry-title {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .entry-meta {
+    color: $accent;
+    font-weight: 500;
+  }
+
+  .pill {
+    margin: 0.4rem 0.3rem 0 0;
+    padding: 0.1rem 0.6rem;
+    font-size: 0.7rem;
+  }
+}
+
+// Bold my name in author lists
+.me {
+  font-weight: 700;
+  color: $ink;
+}
+
+/* ------------------------------- Footer ------------------------------- */
+
+.nav-footer {
+  border-top: 1px solid $line;
+  font-size: 0.82rem;
+  margin-top: 4rem;
+}
+
+/* --------------------------- Phone tweaks ---------------------------- */
+
+@media (max-width: 767.98px) {
+  // Open menu: section links stacked, social icons side by side
+  .navbar-collapse .navbar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .navbar-collapse .nav-item {
+    flex: 0 0 100%;
+  }
+
+  .navbar-collapse .nav-item:has(.bi) {
+    flex: 0 0 auto;
+
+    .nav-link {
+      padding: 0.5rem 1.1rem 0.5rem 0;
+    }
+  }
+
+  .hero-wrap {
+    padding-top: 1.5rem;
+  }
+
+  h2,
+  #quarto-document-content section.level2 > h2:first-child {
+    margin-top: 3.25rem;
+  }
+
+  // Keep the full name visible between the menu button and the mode switch
+  .navbar .navbar-brand .navbar-title {
+    font-size: 1rem;
     overflow: visible;
     text-overflow: clip;
   }
 
-  .navbar .nav-link {
-    padding-left: 0.45rem;
-    padding-right: 0.45rem;
-  }
-}
-
-// Boxed profile links on the contact page
-.contact-links p {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 0.4rem;
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.35rem 0.9rem;
-    border: 1px solid $accent;
-    border-radius: 999px;
-    text-decoration: none;
-    font-size: 0.9em;
-
-    &:hover {
-      background: $accent;
-      color: $sage-bg;
-    }
-  }
-}
-
-// Publications: year on the left, papers on the right
-.pub-year {
-  display: grid;
-  grid-template-columns: 5.5rem 1fr;
-  column-gap: 1.5rem;
-  margin-top: 1rem;
-  // Line the year up with the first line of the first paper title
-  align-items: baseline;
-
-  > h2 {
-    margin-top: 0;
-    line-height: 1.2;
-    // The year's digits are much taller than the title's capitals, so with
-    // shared baselines the year sticks up. Nudge it down so the top of the
-    // digits lines up with the top of the title's capitals.
-    position: relative;
-    top: 0.283em;
+  .navbar .navbar-brand-container {
+    max-width: calc(100% - 5.5rem);
   }
 
-  @media (max-width: 576px) {
-    grid-template-columns: 1fr;
+  .navbar .navbar-brand {
+    overflow: visible;
+    text-overflow: clip;
+    margin-right: 0;
+  }
 
-    > h2 {
-      margin-bottom: 0.8rem;
-      top: 0;
-    }
+  .quarto-navbar-tools {
+    margin-left: 0;
+  }
+
+  .navbar .nav-item:last-child .nav-link {
+    display: inline-block;
+    margin: 0.4rem 0 0.6rem;
   }
 }

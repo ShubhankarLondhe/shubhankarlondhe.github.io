@@ -299,7 +299,7 @@ local function web_publications()
           author_list(p.authors, "web") .. "\\\n[" .. meta .. "]{.entry-meta}\\\n" ..
           table.concat(pills, "\n") .. "\n:::\n"
     end
-    out[#out + 1] = "::: {.pub-year}\n## " .. y .. "\n\n::: {.pub-list}\n" ..
+    out[#out + 1] = "::: {.pub-year}\n### " .. y .. "\n\n::: {.pub-list}\n" ..
         table.concat(entries, "\n") .. ":::\n:::\n"
   end
   return md_blocks(table.concat(out, "\n"))

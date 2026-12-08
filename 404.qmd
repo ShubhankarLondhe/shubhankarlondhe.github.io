@@ -1,5 +1,11 @@
 ---
 title: "Page not found"
+include-after-body:
+  text: |
+    <script>
+    // The navbar title points at #top on the home page; here it should go home.
+    document.querySelectorAll('a.navbar-brand').forEach(function (a) { a.setAttribute('href', '/'); });
+    </script>
 ---
 
 Nothing exists here. Go back to the [home page](/).

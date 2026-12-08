@@ -1,8 +1,20 @@
 ---
-description-meta: "Shubhankar Londhe is a computational biology PhD student at the Technical University of Munich and Helmholtz Munich, working on rare genetic variants, complex traits and variant effect prediction with the UK Biobank."
-title: "Shubhankar Londhe"
-subtitle: "PhD student [@GagneurLab](https://www.cs.cit.tum.de/cmm/home/) · TU Munich · Helmholtz Munich"
+pagetitle: "Shubhankar Londhe"
+description-meta: "Shubhankar Londhe is a computational biology and machine learning researcher at TU Munich and Helmholtz Munich, building ML methods and population-scale benchmarks for rare genetic variants with the UK Biobank and Solve-RD."
 image: assets/img/prof_pic.jpg
+shortcodes:
+  - _cv/cv.lua
+# Old pages were merged into this one; keep their URLs working.
+aliases:
+  - /publications.html
+  - /publications/index.html
+  - /projects.html
+  - /projects/index.html
+  - /cv.html
+  - /cv/index.html
+  - /teaching.html
+  - /teaching/index.html
+  - /contact.html
 include-in-header:
   text: |
     <script type="application/ld+json">
@@ -12,7 +24,7 @@ include-in-header:
       "name": "Shubhankar Londhe",
       "url": "https://shubhankarlondhe.github.io/",
       "image": "https://shubhankarlondhe.github.io/assets/img/prof_pic.jpg",
-      "jobTitle": "PhD student in computational biology",
+      "jobTitle": "Computational Biology & Machine Learning Researcher",
       "affiliation": [
         {
           "@type": "CollegeOrUniversity",
@@ -31,14 +43,14 @@ include-in-header:
       },
       "knowsAbout": [
         "Computational biology",
+        "Machine learning",
         "Human genetics",
         "Rare genetic variants",
         "Variant effect prediction",
         "UK Biobank",
         "All of Us",
         "Genomics England",
-        "Solve-RD",
-        "Machine learning"
+        "Solve-RD"
       ],
       "sameAs": [
         "https://scholar.google.com/citations?user=1gOQMKMAAAAJ",
@@ -49,21 +61,273 @@ include-in-header:
       ]
     }
     </script>
-about:
-  template: trestles
-  image-width: 14em
-  image-shape: round
+include-after-body:
+  text: |
+    <script>
+    // Quarto turns the navbar's in-page links into absolute URLs, which reloads
+    // the page when it was opened as /index.html. Scroll in place instead.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('.navbar a[href*="#"]');
+      if (!a) return;
+      var id = a.href.split('#')[1];
+      var target = id && document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      history.pushState(null, '', '#' + id);
+      // On phones, close the open menu first; scrolling during its collapse
+      // animation gets cancelled.
+      var menu = document.getElementById('navbarCollapse');
+      var open = menu && menu.classList.contains('show');
+      var go = function () { target.scrollIntoView({ behavior: 'smooth' }); };
+      if (open) {
+        menu.addEventListener('hidden.bs.collapse', function () { setTimeout(go, 150); }, { once: true });
+        document.querySelector('.navbar-toggler').click();
+      } else {
+        go();
+      }
+    });
+
+    // Clicking the scroll cue scrolls smoothly too
+    document.querySelectorAll('.scroll-cue').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Fade the hero out as it scrolls away
+    (function () {
+      var hero = document.querySelector('.hero');
+      var cue = document.querySelector('.scroll-cue');
+      if (!hero) return;
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var y = window.scrollY;
+        var h = hero.offsetHeight || 1;
+        var p = Math.min(Math.max(y / (h * 0.8), 0), 1);
+        hero.style.opacity = String(1 - p);
+        if (!still) hero.style.transform = 'translateY(' + (p * -24) + 'px)';
+        if (cue) cue.style.opacity = String(Math.max(1 - y / 120, 0));
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      update();
+    })();
+
+    // Highlight the navbar tab of the section in view
+    (function () {
+      var links = {};
+      document.querySelectorAll('.navbar a.nav-link[href*="#"]').forEach(function (a) {
+        links[a.href.split('#')[1]] = a;
+      });
+      var ids = Object.keys(links);
+      function update() {
+        var current = null;
+        ids.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = id;
+        });
+        // At the very bottom, the last section is the one in view
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+          current = ids[ids.length - 1];
+        }
+        ids.forEach(function (id) {
+          links[id].classList.toggle('is-current', id === current);
+        });
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+    </script>
 ---
 
-I'm a computational biology PhD student with [Prof. Julien Gagneur](https://www.professoren.tum.de/en/gagneur-julien) at the Technical University of Munich (TUM) and Helmholtz Munich. I study how rare genetic variants shape human traits and disease, using large biomedical datasets such as the UK Biobank, All of Us, Genomics England and Solve-RD. To do this, I build data-processing workflows and train and evaluate machine learning models.
+<!-- ============================== Hero ============================== -->
 
-In summer 2026 I spent three months at the Broad Institute of MIT and Harvard with [Hilary Finucane](https://www.finucanelab.org) and [Konrad Karczewski](https://konradjk.github.io), funded by an EMBO Scientific Exchange Grant.
+::: {#top .hero-wrap}
 
-I did my Bachelor's and Master's in Science at the Indian Institute of Science Education and Research (IISER), Pune, in India.
+::: {.hero}
 
-## Highlighted work
+::: {.hero-photo}
+![](assets/img/prof_pic.jpg){fig-alt="Portrait of Shubhankar Londhe"}
+:::
 
-- **Phenotypes of ultra-rare variant carriers benchmark variant effect scores.** bioRxiv, 2026 (under review). [Preprint](https://www.biorxiv.org/content/10.64898/2026.10.01.755962v1) · [Code](https://github.com/gagneurlab/ukbbgym)
-- **Functional gene embeddings improve rare variant polygenic risk scores.** bioRxiv, 2024. [Preprint](https://www.biorxiv.org/content/10.1101/2024.07.22.604535v3) · [Code](https://github.com/gagneurlab/funcRVP)
+::: {.hero-text}
 
-[All publications →](publications.qmd)
+# Shubhankar Londhe {.hero-name .unnumbered}
+
+[Computational Biology & Machine Learning Researcher]{.hero-role}
+
+[TU Munich · Helmholtz Munich]{.hero-affil}
+
+I'm a PhD researcher with [Prof. Julien Gagneur](https://www.professoren.tum.de/en/gagneur-julien) at TU Munich and Helmholtz Munich, building machine learning methods and population-scale benchmarks for rare genetic variants with data from the UK Biobank, All of Us, Genomics England and Solve-RD. I did my Bachelor's and Master's in Science at IISER Pune.
+
+In summer 2026 I was awarded an EMBO Scientific Exchange Grant to spend three months as a visiting researcher at the Broad Institute of MIT and Harvard with [Hilary Finucane](https://www.finucanelab.org) and [Konrad Karczewski](https://konradjk.github.io).
+
+<!-- TODO: set your expected PhD completion date (data/cv.yml currently says "2027 (expected)"). -->
+[Completing my PhD in 2027\
+Open to Research Scientist roles in machine learning for genomics.]{.hero-availability}
+
+::: {.link-row}
+[<i class="bi bi-file-earmark-text"></i> CV (PDF)](assets/cv/Shubhankar_Londhe_CV.pdf){target="_blank" rel="noopener"}
+[<i class="bi bi-github"></i> GitHub](https://github.com/ShubhankarLondhe)
+[<i class="bi bi-mortarboard-fill"></i> Google Scholar](https://scholar.google.com/citations?user=1gOQMKMAAAAJ)
+[<i class="bi bi-linkedin"></i> LinkedIn](https://www.linkedin.com/in/shubhankar-londhe-a9825a135)
+[<i class="bi bi-envelope"></i> Email](mailto:shubhankar.londhe@gmail.com)
+:::
+
+:::
+
+:::
+
+[<span class="scroll-cue-text">Scroll</span><i class="bi bi-chevron-down"></i>](#projects){.scroll-cue aria-label="Scroll to projects"}
+
+:::
+
+<!-- ================== Research projects & open-source tools ================== -->
+
+## Projects & Tools {#projects}
+
+::: {.project-card}
+
+::: {.project-body}
+
+[UKBBGym]{.project-name} [bioRxiv 2026]{.venue-pill}
+
+[Phenotypes of ultra-rare variant carriers benchmark variant effect scores]{.project-title}
+
+A population-scale benchmark that scores coding and non-coding variant effect predictors against plasma protein abundance and quantitative traits of ultra-rare variant carriers across ~380k UK Biobank individuals. Coding and splice predictors capture stronger organismal effects than current transcriptional regulatory models.
+
+::: {.tags}
+[UK Biobank]{.tag} [whole-genome sequencing]{.tag} [plasma proteomics]{.tag} [variant effect prediction]{.tag} [benchmarking]{.tag}
+:::
+
+::: {.card-links}
+[<i class="bi bi-file-earmark-text"></i> Preprint](https://www.biorxiv.org/content/10.64898/2026.10.01.755962v1)
+[<i class="bi bi-github"></i> GitHub](https://github.com/gagneurlab/ukbbgym)
+:::
+
+:::
+
+:::
+
+::: {.project-card}
+
+::: {.project-body}
+
+[funcRVP]{.project-name} [bioRxiv 2024]{.venue-pill}
+
+[Functional gene embeddings improve rare variant polygenic risk scores]{.project-title}
+
+A Bayesian rare variant association framework that uses functional gene embeddings as a prior on gene effects. The prior improves both phenotype prediction from rare variants and the discovery of trait-associated genes.
+
+::: {.tags}
+[Bayesian modelling]{.tag} [gene embeddings]{.tag} [rare variant association]{.tag} [polygenic risk scores]{.tag}
+:::
+
+::: {.card-links}
+[<i class="bi bi-file-earmark-text"></i> Preprint](https://www.biorxiv.org/content/10.1101/2024.07.22.604535v3)
+[<i class="bi bi-github"></i> GitHub](https://github.com/gagneurlab/funcRVP)
+:::
+
+:::
+
+:::
+
+::: {.project-card}
+
+::: {.project-body}
+
+[ukbb-utils-gagneur]{.project-name} [Open source]{.venue-pill}
+
+[UK Biobank data preparation on the Research Analysis Platform]{.project-title}
+
+DNAnexus applets that turn UK Biobank sequencing and phenotype data into ML-ready formats: phenotype and covariate extraction, genotype QC and variant annotation. They power the UKBBGym analyses.
+
+::: {.tags}
+[UK Biobank RAP]{.tag} [DNAnexus]{.tag} [genotype QC]{.tag} [Ensembl VEP]{.tag}
+:::
+
+::: {.card-links}
+[<i class="bi bi-github"></i> GitHub](https://github.com/gagneurlab/ukbb-utils-gagneur)
+:::
+
+:::
+
+:::
+
+<!-- ======================== Experience & education ======================== -->
+
+## Experience & Education {#experience}
+
+::: {.timeline}
+
+::: {.tl-item}
+[Oct 2022 – present]{.tl-date}
+
+::: {.tl-body}
+**PhD in Computational Biology**\
+[TU Munich & Helmholtz Munich · [Gagneur Lab](https://www.cs.cit.tum.de/cmm/home/)]{.tl-org}\
+ML and statistical methods for variant effect prediction, rare-variant gene discovery and rare-disease diagnostics. Member of the Munich School for Data Science (MUDS).
+:::
+:::
+
+::: {.tl-item}
+[Jun – Aug 2026]{.tl-date}
+
+::: {.tl-body}
+**Visiting Researcher (EMBO Scientific Exchange)**\
+[Broad Institute of MIT and Harvard · [Finucane](https://www.finucanelab.org) & [Karczewski](https://konradjk.github.io) Labs]{.tl-org}\
+Extended the UKBBGym benchmark to the All of Us biobank.
+:::
+:::
+
+::: {.tl-item}
+[Aug 2017 – May 2022]{.tl-date}
+
+::: {.tl-body}
+**BS-MS Dual Degree (Bachelor's & Master's in Science), Mathematics**\
+[Indian Institute of Science Education and Research (IISER) Pune]{.tl-org}\
+Master's thesis with Dr. Annalisa Marsico on explainable AI for the RNA-structure binding preferences of RNA-binding proteins.
+:::
+:::
+
+:::
+
+::: {.info-rows}
+
+::: {.info-row}
+[Technical Skills]{.info-label}
+
+::: {.info-text}
+[Machine learning]{.sub-label} [Python · PyTorch · R]{.sub-items}
+
+[Genomics]{.sub-label} [Hail · PLINK · Ensembl VEP]{.sub-items}
+
+[Biobank TREs & HPC]{.sub-label} [UK Biobank RAP · All of Us · Genomics England · Snakemake · SLURM]{.sub-items}
+:::
+:::
+
+::: {.info-row}
+[Mentoring & Teaching]{.info-label}
+
+::: {.info-text}
+[Teaching]{.sub-label} [5 [TUM courses](https://www.cs.cit.tum.de/cmm/home/) in machine learning, human genetics and data science]{.sub-items}
+
+[Supervision]{.sub-label} [5 Master's theses · several interns · junior PhD students]{.sub-items}
+:::
+:::
+
+:::
+
+<!-- ============================ Publications ============================ -->
+
+## Publications {#publications}
+
+<!-- Generated from data/publications.bib; edit it there. -->
+[Full list also on [Google Scholar](https://scholar.google.com/citations?user=1gOQMKMAAAAJ).]{.section-note}
+
+{{< cv-publications >}}
