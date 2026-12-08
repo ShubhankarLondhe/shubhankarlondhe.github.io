@@ -8,33 +8,42 @@ project:
 website:
   title: "Shubhankar Londhe"
   site-url: "https://shubhankarlondhe.github.io"
-  description: "Computational biology PhD student working on rare variants, complex traits and variant effect prediction."
+  description: "Computational biology and machine learning researcher working on rare genetic variants, variant effect prediction and population-scale benchmarks."
   favicon: assets/img/small_icon.png
   open-graph: true
   page-navigation: false
   search: false
   navbar:
-    collapse-below: xl
+    logo-href: "#top"
+    collapse-below: md
     right:
-      - text: Home
-        href: index.qmd
-      - publications.qmd
-      - projects.qmd
-      - cv.qmd
-      - teaching.qmd
-      - contact.qmd
+      - text: About
+        href: "#top"
+      - text: Projects
+        href: "#projects"
+      - text: Experience
+        href: "#experience"
+      - text: Publications
+        href: "#publications"
       - icon: github
-        aria-label: GitHub
         href: https://github.com/ShubhankarLondhe
+        aria-label: GitHub
       - icon: mortarboard-fill
-        aria-label: Google Scholar
         href: https://scholar.google.com/citations?user=1gOQMKMAAAAJ
+        aria-label: Google Scholar
+      - icon: linkedin
+        href: https://www.linkedin.com/in/shubhankar-londhe-a9825a135
+        aria-label: LinkedIn
       - icon: envelope
-        aria-label: Email
         href: mailto:shubhankar.londhe@gmail.com
+        aria-label: Email
+      - text: CV
+        href: assets/cv/Shubhankar_Londhe_CV.pdf
+        target: _blank
+        rel: noopener
+        aria-label: "CV (PDF, opens in a new tab)"
   page-footer:
-    left: "© 2026 Shubhankar Londhe"
-    right: "Built with [Quarto](https://quarto.org)"
+    center: "Munich, Germany · [shubhankar.londhe@gmail.com](mailto:shubhankar.londhe@gmail.com) · © 2026 Shubhankar Londhe · Built with [Quarto](https://quarto.org)"
 
 format:
   html:
@@ -45,6 +54,6 @@ format:
     canonical-url: true
     toc: false
     grid:
-      body-width: 800px
+      body-width: 880px
     smooth-scroll: true
     link-external-newwindow: true
