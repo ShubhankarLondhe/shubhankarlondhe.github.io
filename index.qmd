@@ -230,6 +230,7 @@ A population-scale benchmark that scores coding and non-coding variant effect pr
 
 ::: {.card-links}
 [<i class="bi bi-file-earmark-text"></i> Preprint](https://www.biorxiv.org/content/10.64898/2026.10.01.755962v1)
+[<i class="bi bi-collection"></i> Hugging Face](https://huggingface.co/datasets/gagneurlab/ukbbgym)
 [<i class="bi bi-github"></i> GitHub](https://github.com/gagneurlab/ukbbgym)
 :::
 
