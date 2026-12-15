@@ -242,6 +242,28 @@ A population-scale benchmark that scores coding and non-coding variant effect pr
 
 ::: {.project-body}
 
+[UK Biobank Applets]{.project-name} [Open source]{.venue-pill}
+
+[UK Biobank data preparation on the Research Analysis Platform]{.project-title}
+
+DNAnexus applets that turn UK Biobank sequencing and phenotype data into ML-ready formats: phenotype and covariate extraction, genotype QC and variant annotation. They power the UKBBGym analyses.
+
+::: {.tags}
+[UK Biobank RAP]{.tag} [DNAnexus]{.tag} [genotype QC]{.tag} [Ensembl VEP]{.tag}
+:::
+
+::: {.card-links}
+[<i class="bi bi-github"></i> GitHub](https://github.com/gagneurlab/ukbb-utils-gagneur)
+:::
+
+:::
+
+:::
+
+::: {.project-card}
+
+::: {.project-body}
+
 [funcRVP]{.project-name} [bioRxiv 2024]{.venue-pill}
 
 [Functional gene embeddings improve rare variant polygenic risk scores]{.project-title}
@@ -255,28 +277,6 @@ A Bayesian rare variant association framework that uses functional gene embeddin
 ::: {.card-links}
 [<i class="bi bi-file-earmark-text"></i> Preprint](https://www.biorxiv.org/content/10.1101/2024.07.22.604535v3)
 [<i class="bi bi-github"></i> GitHub](https://github.com/gagneurlab/funcRVP)
-:::
-
-:::
-
-:::
-
-::: {.project-card}
-
-::: {.project-body}
-
-[UK Biobank Applets]{.project-name} [Open source]{.venue-pill}
-
-[UK Biobank data preparation on the Research Analysis Platform]{.project-title}
-
-DNAnexus applets that turn UK Biobank sequencing and phenotype data into ML-ready formats: phenotype and covariate extraction, genotype QC and variant annotation. They power the UKBBGym analyses.
-
-::: {.tags}
-[UK Biobank RAP]{.tag} [DNAnexus]{.tag} [genotype QC]{.tag} [Ensembl VEP]{.tag}
-:::
-
-::: {.card-links}
-[<i class="bi bi-github"></i> GitHub](https://github.com/gagneurlab/ukbb-utils-gagneur)
 :::
 
 :::
