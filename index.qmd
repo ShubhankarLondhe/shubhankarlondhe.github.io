@@ -188,10 +188,15 @@ Open to Research Scientist roles in machine learning for genomics.]{.hero-availa
 :::
 
 <!-- ================== Research projects & open-source tools ================== -->
+<!-- Card link order: Preprint, GitHub, HuggingFace, other links (skip if unavailable). -->
 
 ## Projects & Tools {#projects}
 
 ::: {.project-card}
+
+::: {.project-thumb}
+![](assets/img/perlof_sticker.png){fig-alt="PERLoF project sticker" loading="lazy" decoding="async"}
+:::
 
 ::: {.project-body}
 
@@ -216,6 +221,10 @@ PERLoF (Phenotypic Effect Relative to Loss-of-Function) scores a coding variant 
 
 ::: {.project-card}
 
+::: {.project-thumb}
+![](assets/img/ukbbgym_sticker.png){fig-alt="UKBBGym project sticker" loading="lazy" decoding="async"}
+:::
+
 ::: {.project-body}
 
 [UKBBGym]{.project-name} [bioRxiv 2026]{.venue-pill}
@@ -230,8 +239,8 @@ A population-scale benchmark that scores coding and non-coding variant effect pr
 
 ::: {.card-links}
 [<i class="bi bi-file-earmark-text"></i> Preprint](https://www.biorxiv.org/content/10.64898/2026.10.01.755962v1)
-[<i class="bi bi-collection"></i> Hugging Face](https://huggingface.co/datasets/gagneurlab/ukbbgym)
 [<i class="bi bi-github"></i> GitHub](https://github.com/gagneurlab/ukbbgym)
+[<i class="bi bi-collection"></i> Hugging Face](https://huggingface.co/datasets/gagneurlab/ukbbgym)
 :::
 
 :::
