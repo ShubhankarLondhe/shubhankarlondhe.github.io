@@ -394,7 +394,7 @@ main.content:has(.hero-wrap) {
 
 /* --------------------------- Project cards --------------------------- */
 
-// One column; a thumbnail (.project-thumb) adds a 35% image column
+// One column; a thumbnail (.project-thumb) adds a left image column
 .project-card {
   display: block;
   padding: 1.25rem;
@@ -410,8 +410,9 @@ main.content:has(.hero-wrap) {
 
   &:has(.project-thumb) {
     display: grid;
-    grid-template-columns: 35% 1fr;
+    grid-template-columns: 220px 1fr;
     gap: 1.5rem;
+    align-items: center;
 
     @media (max-width: 767.98px) {
       grid-template-columns: 1fr;
@@ -422,11 +423,18 @@ main.content:has(.hero-wrap) {
 
 .project-thumb {
   img {
+    display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
-    object-fit: cover;
+    object-fit: contain;
+    padding: 0.65rem;
+    background: #fff;
     border-radius: 10px;
     border: 1px solid $line;
+
+    @media (max-width: 767.98px) {
+      max-width: 220px;
+    }
   }
 
   p {
