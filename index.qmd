@@ -195,6 +195,29 @@ Open to Research Scientist roles in machine learning for genomics.]{.hero-availa
 
 ::: {.project-body}
 
+[PERLoF]{.project-name} [Open source]{.venue-pill}
+
+[Phenotypic Effect Relative to Loss-of-Function]{.project-title}
+
+PERLoF (Phenotypic Effect Relative to Loss-of-Function) scores a coding variant by the fraction of its gene's loss-of-function effect that it carries. PERLoF expresses a coding variant's effect relative to loss of one gene copy, leads population, clinical and experimental benchmarks and, scaled by gene constraint, improves prioritizing alleles causing rare diseases.
+
+::: {.tags}
+[variant effect prediction]{.tag} [coding variants]{.tag} [loss-of-function]{.tag} [GRCh38]{.tag} [Hugging Face]{.tag}
+:::
+
+::: {.card-links}
+[<i class="bi bi-github"></i> GitHub](https://github.com/gagneurlab/perlof)
+[<i class="bi bi-collection"></i> Hugging Face](https://huggingface.co/collections/gagneurlab/perlof)
+:::
+
+:::
+
+:::
+
+::: {.project-card}
+
+::: {.project-body}
+
 [UKBBGym]{.project-name} [bioRxiv 2026]{.venue-pill}
 
 [Phenotypes of ultra-rare variant carriers benchmark variant effect scores]{.project-title}
