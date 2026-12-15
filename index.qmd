@@ -265,7 +265,7 @@ A Bayesian rare variant association framework that uses functional gene embeddin
 
 ::: {.project-body}
 
-[ukbb-utils-gagneur]{.project-name} [Open source]{.venue-pill}
+[UK Biobank Applets]{.project-name} [Open source]{.venue-pill}
 
 [UK Biobank data preparation on the Research Analysis Platform]{.project-title}
 
