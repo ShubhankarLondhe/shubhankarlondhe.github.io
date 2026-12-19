@@ -196,7 +196,7 @@ Open to Research Scientist roles in machine learning for genomics.]{.hero-availa
 
 ::: {.project-body}
 
-[PERLoF]{.project-name} [medRxiv 2026 · co-first author]{.venue-pill}
+[PERLoF]{.project-name} [medRxiv 2026]{.venue-pill}
 
 [Learning from phenotypic effects improves variant scoring]{.project-title}
 
