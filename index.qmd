@@ -196,9 +196,9 @@ Open to Research Scientist roles in machine learning for genomics.]{.hero-availa
 
 ::: {.project-body}
 
-[PERLoF]{.project-name} [Open source]{.venue-pill}
+[PERLoF]{.project-name} [medRxiv 2026 · co-first author]{.venue-pill}
 
-[Phenotypic Effect Relative to Loss-of-Function]{.project-title}
+[Learning from phenotypic effects improves variant scoring]{.project-title}
 
 PERLoF (Phenotypic Effect Relative to Loss-of-Function) scores a coding variant by the fraction of its gene's loss-of-function effect that it carries. PERLoF expresses a coding variant's effect relative to loss of one gene copy, leads population, clinical and experimental benchmarks and, scaled by gene constraint, improves prioritizing alleles causing rare diseases.
 
@@ -207,6 +207,7 @@ PERLoF (Phenotypic Effect Relative to Loss-of-Function) scores a coding variant 
 :::
 
 ::: {.card-links}
+[<i class="bi bi-file-earmark-text"></i> Preprint](https://www.medrxiv.org/content/10.64898/2026.12.17.26370755v1.full.pdf)
 [<i class="bi bi-github"></i> GitHub](https://github.com/gagneurlab/perlof)
 [<i class="bi bi-collection"></i> Hugging Face](https://huggingface.co/collections/gagneurlab/perlof)
 :::
@@ -234,7 +235,7 @@ A population-scale benchmark that scores coding and non-coding variant effect pr
 :::
 
 ::: {.card-links}
-[<i class="bi bi-file-earmark-text"></i> Preprint](https://www.biorxiv.org/content/10.64898/2026.10.01.755962v1)
+[<i class="bi bi-file-earmark-text"></i> Preprint](https://www.biorxiv.org/content/10.64898/2026.10.01.755962v1.full.pdf)
 [<i class="bi bi-github"></i> GitHub](https://github.com/gagneurlab/ukbbgym)
 [<i class="bi bi-collection"></i> Hugging Face](https://huggingface.co/datasets/gagneurlab/ukbbgym)
 :::
@@ -284,7 +285,7 @@ A Bayesian rare variant association framework that uses functional gene embeddin
 :::
 
 ::: {.card-links}
-[<i class="bi bi-file-earmark-text"></i> Preprint](https://www.biorxiv.org/content/10.1101/2024.07.22.604535v3)
+[<i class="bi bi-file-earmark-text"></i> Preprint](https://www.biorxiv.org/content/10.1101/2024.07.22.604535v3.full.pdf)
 [<i class="bi bi-github"></i> GitHub](https://github.com/gagneurlab/funcRVP)
 :::
 
@@ -361,6 +362,6 @@ Master's thesis with Dr. Annalisa Marsico on explainable AI for the RNA-structur
 ## Publications {#publications}
 
 <!-- Generated from data/publications.bib; edit it there. -->
-[Full list also on [Google Scholar](https://scholar.google.com/citations?user=1gOQMKMAAAAJ).]{.section-note}
+[Full list also on [Google Scholar](https://scholar.google.com/citations?user=1gOQMKMAAAAJ) · ^\*^ Equal contribution (co-first author).]{.section-note}
 
 {{< cv-publications >}}

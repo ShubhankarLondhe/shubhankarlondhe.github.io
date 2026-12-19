@@ -10,7 +10,7 @@ format:
     papersize: a4
     margin:
       x: 2cm
-      y: 1.7cm
+      y: 1.5cm
     mainfont: "Source Sans 3"
     fontsize: 10.5pt
     font-paths: fonts
