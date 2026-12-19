@@ -23,7 +23,7 @@
 
 // Section headings: capitals in the accent colour above a light rule. No
 // letter spacing: tracked capitals extract as "P UBLICATIONS" in some parsers.
-#show heading.where(level: 2): it => block(above: 1.7em, below: 0.85em, width: 100%)[
+#show heading.where(level: 2): it => block(above: 1.3em, below: 0.7em, width: 100%)[
   #set text(size: 1.0em, weight: "semibold", fill: accent)
   #upper(it.body)
   #v(-0.6em)
@@ -49,7 +49,7 @@
 
 #let cv-summary(body) = block(below: 0.2em)[#body]
 
-#let cv-entry(title: [], date: [], lead: [], sub: [], details: (), strong: false) = block(below: 1.1em, breakable: false)[
+#let cv-entry(title: [], date: [], lead: [], sub: [], details: (), strong: false) = block(below: 0.85em, breakable: false)[
   #set par(spacing: 0.45em, leading: 0.45em)
   #set block(spacing: 0.45em)
   // Lines inside a bullet sit closer together than the bullets themselves
@@ -96,7 +96,7 @@
 
 // Each publication: title, then authors, venue and links in grey
 #let cv-publications(items) = enum(
-  spacing: 1.0em,
+  spacing: 0.72em,
   numbering: n => text(fill: muted)[#n.],
   ..items.map(((title, meta)) => [
     #title \

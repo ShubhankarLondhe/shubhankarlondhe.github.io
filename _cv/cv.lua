@@ -154,38 +154,41 @@ local function is_me(a)
 end
 
 -- Author list as Markdown. Long lists keep the first five, me and the last two.
-local function author_list(authors, style)
-  local function name(a)
+local function author_list(authors, style, cofirst)
+  local co = tonumber(cofirst) or 0
+  local function name(idx)
+    local a = authors[idx]
+    local star = idx <= co and "^\\*^" or ""
     local n = initials(a.given) .. " " .. a.family
-    if not is_me(a) then return n end
-    return style == "web" and ("[" .. n .. "]{.me}") or ("**" .. n .. "**")
+    if not is_me(a) then return n .. star end
+    return (style == "web" and ("[" .. n .. "]{.me}") or ("**" .. n .. "**")) .. star
   end
   local n = #authors
   local parts = {}
   -- The PDF keeps author lists short: first three, me, last author
   if style == "pdf" and n > 6 then
-    for i = 1, 3 do parts[#parts + 1] = name(authors[i]) end
+    for i = 1, 3 do parts[#parts + 1] = name(i) end
     local mine
     for i = 4, n - 1 do if is_me(authors[i]) then mine = i end end
     if mine then
       if mine > 4 then parts[#parts + 1] = "…" end
-      parts[#parts + 1] = name(authors[mine])
+      parts[#parts + 1] = name(mine)
     end
     if not mine or mine < n - 1 then parts[#parts + 1] = "…" end
-    parts[#parts + 1] = name(authors[n])
+    parts[#parts + 1] = name(n)
   elseif n <= 10 then
-    for _, a in ipairs(authors) do parts[#parts + 1] = name(a) end
+    for i = 1, n do parts[#parts + 1] = name(i) end
   else
-    for i = 1, 5 do parts[#parts + 1] = name(authors[i]) end
+    for i = 1, 5 do parts[#parts + 1] = name(i) end
     for i = 6, n - 2 do
       if is_me(authors[i]) then
         parts[#parts + 1] = "…"
-        parts[#parts + 1] = name(authors[i])
+        parts[#parts + 1] = name(i)
       end
     end
     parts[#parts + 1] = "…"
-    parts[#parts + 1] = name(authors[n - 1])
-    parts[#parts + 1] = name(authors[n])
+    parts[#parts + 1] = name(n - 1)
+    parts[#parts + 1] = name(n)
   end
   return table.concat(parts, ", ")
 end
@@ -201,11 +204,13 @@ end
 
 local function pub_links(p, style)
   local links = {}
-  if p.preprint then links[#links + 1] = { "Preprint", p.preprint } end
+  if p.preprint then
+    links[#links + 1] = { "Preprint", (style == "pdf" and p.pdf) or p.preprint }
+  end
   if p.url or (p.doi and not p.preprint) then
     links[#links + 1] = { "Paper", p.url or ("https://doi.org/" .. p.doi) }
   end
-  -- The CV skips the PDF link: it opens the same preprint
+  -- The CV opens the direct PDF via the Preprint link above
   if p.pdf and style ~= "pdf" then links[#links + 1] = { "PDF", p.pdf } end
   if p.code then links[#links + 1] = { "Code", p.code } end
   return links
@@ -296,7 +301,7 @@ local function web_publications()
       local pills = {}
       for _, l in ipairs(pub_links(p)) do pills[#pills + 1] = "[" .. l[1] .. "](" .. l[2] .. "){.pill}" end
       entries[#entries + 1] = "::: {.entry}\n[" .. p.title .. "]{.entry-title}\\\n" ..
-          author_list(p.authors, "web") .. "\\\n[" .. meta .. "]{.entry-meta}\\\n" ..
+          author_list(p.authors, "web", p.cofirst) .. "\\\n[" .. meta .. "]{.entry-meta}\\\n" ..
           table.concat(pills, "\n") .. "\n:::\n"
     end
     out[#out + 1] = "::: {.pub-year}\n### " .. y .. "\n\n::: {.pub-list}\n" ..
@@ -340,14 +345,18 @@ local function pdf_section(name)
     return blocks
   end
   if name == "publications" then
-    local items = {}
+    local items, has_cofirst = {}, false
     for _, p in ipairs(publications()) do
+      if tonumber(p.cofirst) and tonumber(p.cofirst) > 0 then has_cofirst = true end
       local links = {}
       for _, l in ipairs(pub_links(p, "pdf")) do links[#links + 1] = "[" .. l[1] .. "](" .. l[2] .. ")" end
-      local meta = author_list(p.authors, "pdf") .. ". " .. venue(p) .. " (" .. p.year .. ")" ..
+      local meta = author_list(p.authors, "pdf", p.cofirst) .. ". " .. venue(p) .. " (" .. p.year .. ")" ..
           (p.status and (", " .. p.status) or "") ..
           (#links > 0 and (" · " .. table.concat(links, " · ")) or "")
       items[#items + 1] = "(" .. ty(p.title) .. ", " .. ty(meta) .. ")"
+    end
+    if has_cofirst then
+      blocks[#blocks + 1] = raw("#block(above: -0.25em, below: 0.65em)[#text(size: 0.88em, fill: muted)[#super[\\*] Equal contribution (co-first author).]]")
     end
     blocks[#blocks + 1] = raw("#cv-publications((" .. table.concat(items, ", ") .. ",))")
     return blocks
